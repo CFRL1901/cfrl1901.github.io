@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lista de Navidad Familiar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          pino: '#14342B',
+          pinoclaro: '#1F4D3E',
+          arandano: '#A4243B',
+          nieve: '#FBFAF7',
+          oro: '#C9A24B',
+          humo: '#E6E1D5',
+          tinta: '#1D2623'
+        },
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['DM Sans', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root { --nieve: #FBFAF7; --humo: #E6E1D5; --oro: #C9A24B; }
+  body { background: var(--nieve); color: #1D2623; font-family: 'DM Sans', system-ui, sans-serif; }
+  .snow {
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(255,255,255,.55) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 35%, rgba(255,255,255,.4) 0 3px, transparent 4px),
+      radial-gradient(circle at 45% 80%, rgba(255,255,255,.45) 0 2px, transparent 3px),
+      radial-gradient(circle at 90% 85%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+      radial-gradient(circle at 28% 62%, rgba(255,255,255,.3) 0 3px, transparent 4px);
+  }
+  .tag {
+    position: relative; background: #fff; border: 1px solid var(--humo);
+    border-radius: 6px 6px 22px 22px; padding-top: 3rem;
+  }
+  .tag::before {
+    content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px;
+    border-radius: 50%; background: var(--nieve); border: 1px solid var(--humo);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
+  }
+  .tag::after {
+    content: ""; position: absolute; top: -34px; left: 50%; width: 2px; height: 54px;
+    background: var(--oro); transform-origin: bottom center; transform: rotate(7deg);
+  }
+  .tag:nth-child(even)::after { transform: rotate(-9deg); }
+  .btn { transition: background-color .15s, color .15s, border-color .15s; }
+  :focus-visible { outline: 3px solid #C9A24B; outline-offset: 2px; }
+  .dim img { filter: grayscale(.7); opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="min-h-screen">
+<div id="app"></div>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] rounded-full bg-tinta text-nieve px-5 py-3 text-sm shadow-lg" role="status"></div>
+
+<script type="module">
+  /* ===================== CONFIGURACIÓN DE FIREBASE (REEMPLAZAR) ===================== */
+  const firebaseConfig = {
+    apiKey: "AIzaSyBT6fXVzpLt1ShQyi3vJdLkmbi0bWVdayQ",
+    authDomain: "navidad-ronceros-loayza.firebaseapp.com",
+    projectId: "navidad-ronceros-loayza",
+    storageBucket: "navidad-ronceros-loayza.firebasestorage.app",
+    messagingSenderId: "1023082325765",
+    appId: "1:1023082325765:web:848da98962dc58dd05796c",
+    measurementId: "G-HMW72KE13Q"
+  };
+  /* ================================================================================== */
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+  const configurado = !firebaseConfig.apiKey.startsWith("TU_");
+  let db, storage, listo = Promise.resolve();
+  if (configurado) {
+    const fb = initializeApp(firebaseConfig);
+    const auth = getAuth(fb);
+    db = getFirestore(fb);
+    storage = getStorage(fb);
+    listo = signInAnonymously(auth).catch(e => { console.error(e); aviso("No se pudo iniciar la sesión anónima. Revisa la configuración de Firebase."); });
+  }
+
+  const PERSONAS = [
+    { k: "mama", n: "Mamá" },
+    { k: "papa", n: "Papá" },
+    { k: "hermana", n: "Hermana" },
+    { k: "yo", n: "Yo" }
+  ];
+  const $app = document.getElementById("app");
+  const $toast = document.getElementById("toast");
+  let unsub = null, toastT = null;
+
+  function aviso(msg) {
+    $toast.textContent = msg;
+    $toast.classList.remove("hidden");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => $toast.classList.add("hidden"), 3800);
+  }
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="text-arandano underline break-all">${u}</a>`);
+  const tituloLista = p => p.k === "yo" ? "Mi lista" : `Lista de ${p.n}`;
+  const millis = d => d.creado?.toMillis?.() ?? Date.now();
+
+  function avisoConfig() {
+    return configurado ? "" : `<div class="bg-arandano text-white text-sm px-4 py-3 text-center">Falta configurar <code>firebaseConfig</code> al inicio del script de index.html.</div>`;
+  }
+
+  /* ===================== VISTA: INICIO ===================== */
+  function vistaInicio() {
+    $app.innerHTML = `
+      ${avisoConfig()}
+      <header class="snow bg-pino text-nieve">
+        <div class="max-w-5xl mx-auto px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
+          <h1 class="font-display font-extrabold text-5xl sm:text-7xl leading-[1.02] max-w-3xl">Lista de Navidad Familiar</h1>
+          <p class="mt-6 max-w-xl text-lg text-nieve/80 leading-relaxed">Este es el espacio privado de la familia para compartir y consultar los deseos de cada Navidad. Cada quien escribe su lista; los demás la miran y reservan el regalo para no repetirlo.</p>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-6 py-16 sm:py-20">
+        <ul class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 pt-8">
+          ${PERSONAS.map(p => `
+            <li class="tag px-5 pb-6 text-center list-none">
+              <div class="mx-auto w-16 h-16 rounded-full bg-pino text-oro font-display font-extrabold text-3xl flex items-center justify-center" aria-hidden="true">${esc(p.n[0])}</div>
+              <h2 class="mt-4 font-display font-extrabold text-2xl">${esc(p.n)}</h2>
+              <div class="mt-5 grid gap-2">
+                <a href="#/ver/${p.k}" class="btn rounded-full bg-pino text-nieve py-2.5 font-medium hover:bg-pinoclaro">Ver lista</a>
+                <a href="#/editar/${p.k}" class="btn rounded-full border border-pino text-pino py-2.5 font-medium hover:bg-pino hover:text-nieve">Editar mi lista</a>
+              </div>
+            </li>`).join("")}
+        </ul>
+      </main>`;
+  }
+
+  /* ===================== VISTA: VER LISTA ===================== */
+  function vistaVer(p) {
+    $app.innerHTML = `
+      ${avisoConfig()}
+      <header class="bg-pino text-nieve">
+        <div class="max-w-5xl mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl">${esc(tituloLista(p))}</h1>
+          <a href="#/" class="btn rounded-full border border-nieve/50 px-5 py-2 text-sm hover:bg-nieve hover:text-pino">Volver al inicio</a>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-6 py-10">
+        <div id="lista" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><p class="text-tinta/60">Cargando…</p></div>
+      </main>`;
+    const $l = document.getElementById("lista");
+    let items = [];
+    const pintar = () => {
+      if (!items.length) { $l.innerHTML = `<p class="text-tinta/70 sm:col-span-2 lg:col-span-3">${p.k === "yo" ? "Todavía no has agregado regalos." : `${esc(p.n)} todavía no ha agregado regalos.`}</p>`; return; }
+      $l.innerHTML = items.map(d => `
+        <article class="bg-white border border-humo rounded-2xl overflow-hidden flex flex-col ${d.reservado ? "dim" : ""}">
+          ${d.imagenUrl ? `<img src="${esc(d.imagenUrl)}" alt="${esc(d.titulo)}" loading="lazy" class="w-full h-52 object-cover bg-humo">` : ""}
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+              <h2 class="font-display font-extrabold text-xl leading-snug break-words">${esc(d.titulo)}</h2>
+              ${d.reservado ? `<span class="shrink-0 rounded-full bg-oro/25 text-tinta text-xs font-bold px-3 py-1">Reservado</span>` : ""}
+            </div>
+            <p class="mt-2 text-tinta/80 whitespace-pre-line break-words leading-relaxed">${linkify(d.descripcion)}</p>
+            <button data-id="${d.id}" class="btn reservar mt-5 self-start text-sm text-tinta/60 underline underline-offset-4 hover:text-arandano">${d.reservado ? "Quitar reserva" : "Marcar como reservado/comprado"}</button>
+          </div>
+        </article>`).join("");
+    };
+    $l.onclick = async e => {
+      const b = e.target.closest(".reservar"); if (!b) return;
+      const d = items.find(x => x.id === b.dataset.id); if (!d) return;
+      const msg = d.reservado
+        ? `¿Quitar la reserva de "${d.titulo}"?`
+        : `¿Marcar "${d.titulo}" como reservado/comprado? Así nadie más de la familia lo regalará.`;
+      if (!confirm(msg)) return;
+      try { await updateDoc(doc(db, "deseos", d.id), { reservado: !d.reservado }); aviso(d.reservado ? "Reserva quitada" : "Regalo reservado"); }
+      catch (err) { console.error(err); aviso("No se pudo actualizar. Inténtalo de nuevo."); }
+    };
+    if (!configurado) { $l.innerHTML = ""; return; }
+    listo.then(() => {
+      unsub = onSnapshot(query(collection(db, "deseos"), where("persona", "==", p.k)), snap => {
+        items = snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => millis(a) - millis(b));
+        pintar();
+      }, err => { console.error(err); $l.innerHTML = `<p class="text-arandano">No se pudo cargar la lista. Revisa las reglas de Firestore.</p>`; });
+    });
+  }
+
+  /* ===================== VISTA: EDITAR LISTA ===================== */
+  function vistaEditar(p) {
+    $app.innerHTML = `
+      ${avisoConfig()}
+      <header class="bg-pino text-nieve">
+        <div class="max-w-5xl mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl">Editar ${p.k === "yo" ? "mi lista" : "la lista de " + esc(p.n)}</h1>
+          <a href="#/" class="btn rounded-full border border-nieve/50 px-5 py-2 text-sm hover:bg-nieve hover:text-pino">Volver al inicio</a>
+        </div>
+      </header>
+      <main class="max-w-5xl mx-auto px-6 py-10 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] items-start">
+        <section class="bg-white border border-humo rounded-2xl p-6">
+          <h2 id="formTit" class="font-display font-extrabold text-2xl">Agregar un regalo</h2>
+          <form id="form" class="mt-5 grid gap-4">
+            <div>
+              <label for="titulo" class="block text-sm font-medium mb-1">Título del regalo</label>
+              <input id="titulo" required maxlength="120" class="w-full rounded-lg border border-humo bg-nieve px-3 py-2.5" placeholder="Ej.: Zapatillas de running">
+            </div>
+            <div>
+              <label for="desc" class="block text-sm font-medium mb-1">Descripción / Detalles</label>
+              <textarea id="desc" required maxlength="1500" rows="4" class="w-full rounded-lg border border-humo bg-nieve px-3 py-2.5" placeholder="Talla, color, tienda o enlace"></textarea>
+            </div>
+            <div>
+              <span class="block text-sm font-medium mb-1">Imagen de referencia (opcional)</span>
+              <input id="img" type="file" accept="image/*" class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-pino file:text-nieve file:px-4 file:py-2 file:cursor-pointer">
+              <div id="prev" class="mt-3 hidden">
+                <img id="prevImg" alt="Vista previa de la imagen" class="w-full max-h-56 object-cover rounded-lg border border-humo">
+                <button type="button" id="quitarImg" class="btn mt-2 text-sm text-arandano underline underline-offset-4">Quitar imagen</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="guardar" type="submit" class="btn rounded-full bg-arandano text-white px-6 py-2.5 font-medium hover:bg-[#8a1d31] disabled:opacity-50">Guardar regalo</button>
+              <button id="cancelar" type="button" class="btn hidden rounded-full border border-pino text-pino px-6 py-2.5 font-medium hover:bg-pino hover:text-nieve">Cancelar edición</button>
+            </div>
+          </form>
+        </section>
+        <section>
+          <h2 class="font-display font-extrabold text-2xl mb-4">Regalos guardados</h2>
+          <div id="lista" class="grid gap-4"><p class="text-tinta/60">Cargando…</p></div>
+        </section>
+      </main>`;
+
+    const $ = id => document.getElementById(id);
+    const $form = $("form"), $titulo = $("titulo"), $desc = $("desc"), $img = $("img"),
+          $prev = $("prev"), $prevImg = $("prevImg"), $guardar = $("guardar"), $cancelar = $("cancelar"), $lista = $("lista");
+    let items = [], editando = null, nuevoBlob = null, quitarImagen = false, urlPrev = null;
+
+    const mostrarPrev = src => { if (src) { $prevImg.src = src; $prev.classList.remove("hidden"); } else { $prev.classList.add("hidden"); $prevImg.removeAttribute("src"); } };
+    const limpiarBlobUrl = () => { if (urlPrev) { URL.revokeObjectURL(urlPrev); urlPrev = null; } };
+    const reset = () => {
+      editando = null; nuevoBlob = null; quitarImagen = false; limpiarBlobUrl();
+      $form.reset(); mostrarPrev(null);
+      $("formTit").textContent = "Agregar un regalo"; $guardar.textContent = "Guardar regalo"; $cancelar.classList.add("hidden");
+    };
+
+    async function comprimir(file) {
+      const bmp = await createImageBitmap(file);
+      const s = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("blob")), "image/jpeg", 0.82));
+    }
+
+    $img.onchange = async () => {
+      const f = $img.files[0]; if (!f) return;
+      try {
+        nuevoBlob = await comprimir(f); quitarImagen = false;
+        limpiarBlobUrl(); urlPrev = URL.createObjectURL(nuevoBlob); mostrarPrev(urlPrev);
+      } catch (e) { console.error(e); nuevoBlob = null; $img.value = ""; aviso("No se pudo leer esa imagen. Prueba con otra (JPG o PNG)."); }
+    };
+    $("quitarImg").onclick = () => { nuevoBlob = null; quitarImagen = true; limpiarBlobUrl(); $img.value = ""; mostrarPrev(null); };
+    $cancelar.onclick = reset;
+
+    $form.onsubmit = async e => {
+      e.preventDefault();
+      const titulo = $titulo.value.trim(), descripcion = $desc.value.trim();
+      if (!titulo || !descripcion) { aviso("El título y la descripción son obligatorios."); return; }
+      if (!configurado) { aviso("Configura primero firebaseConfig."); return; }
+      $guardar.disabled = true; $guardar.textContent = "Guardando…";
+      try {
+        await listo;
+        let imagenUrl = editando?.imagenUrl || "", imagenPath = editando?.imagenPath || "";
+        const anterior = editando?.imagenPath || "";
+        if (nuevoBlob) {
+          const path = `regalos/${p.k}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
+          const r = ref(storage, path);
+          await uploadBytes(r, nuevoBlob, { contentType: "image/jpeg" });
+          imagenUrl = await getDownloadURL(r); imagenPath = path;
+        } else if (quitarImagen) { imagenUrl = ""; imagenPath = ""; }
+        if (editando) {
+          await updateDoc(doc(db, "deseos", editando.id), { titulo, descripcion, imagenUrl, imagenPath });
+        } else {
+          await addDoc(collection(db, "deseos"), { persona: p.k, titulo, descripcion, imagenUrl, imagenPath, reservado: false, creado: serverTimestamp() });
+        }
+        if (anterior && anterior !== imagenPath) { try { await deleteObject(ref(storage, anterior)); } catch (_) {} }
+        aviso(editando ? "Cambios guardados" : "Regalo agregado");
+        reset();
+      } catch (err) {
+        console.error(err); aviso("No se pudo guardar. Revisa tu conexión y las reglas de Firebase.");
+        $guardar.textContent = editando ? "Guardar cambios" : "Guardar regalo";
+      } finally { $guardar.disabled = false; }
+    };
+
+    const pintar = () => {
+      if (!items.length) { $lista.innerHTML = `<p class="text-tinta/70">Aún no hay regalos. Agrega el primero con el formulario.</p>`; return; }
+      $lista.innerHTML = items.map(d => `
+        <article class="bg-white border border-humo rounded-2xl p-4 flex gap-4">
+          ${d.imagenUrl ? `<img src="${esc(d.imagenUrl)}" alt="" loading="lazy" class="w-24 h-24 rounded-lg object-cover bg-humo shrink-0">` : ""}
+          <div class="min-w-0 flex-1">
+            <h3 class="font-display font-extrabold text-lg break-words">${esc(d.titulo)} ${d.reservado ? `<span class="ml-1 align-middle rounded-full bg-oro/25 text-xs font-bold px-2 py-0.5 font-sans">Reservado</span>` : ""}</h3>
+            <p class="mt-1 text-sm text-tinta/75 whitespace-pre-line break-words line-clamp-3">${linkify(d.descripcion)}</p>
+            <div class="mt-3 flex gap-4 text-sm">
+              <button data-a="edit" data-id="${d.id}" class="btn text-pino underline underline-offset-4 hover:text-arandano">Editar</button>
+              <button data-a="del" data-id="${d.id}" class="btn text-arandano underline underline-offset-4">Eliminar</button>
+            </div>
+          </div>
+        </article>`).join("");
+    };
+
+    $lista.onclick = async e => {
+      const b = e.target.closest("button[data-a]"); if (!b) return;
+      const d = items.find(x => x.id === b.dataset.id); if (!d) return;
+      if (b.dataset.a === "edit") {
+        reset(); editando = d;
+        $titulo.value = d.titulo; $desc.value = d.descripcion; mostrarPrev(d.imagenUrl || null);
+        $("formTit").textContent = "Editar regalo"; $guardar.textContent = "Guardar cambios"; $cancelar.classList.remove("hidden");
+        $form.scrollIntoView({ behavior: "smooth", block: "start" }); $titulo.focus();
+      } else {
+        if (!confirm(`¿Eliminar "${d.titulo}" de la lista?`)) return;
+        try {
+          await deleteDoc(doc(db, "deseos", d.id));
+          if (d.imagenPath) { try { await deleteObject(ref(storage, d.imagenPath)); } catch (_) {} }
+          if (editando?.id === d.id) reset();
+          aviso("Regalo eliminado");
+        } catch (err) { console.error(err); aviso("No se pudo eliminar. Inténtalo de nuevo."); }
+      }
+    };
+
+    if (!configurado) { $lista.innerHTML = ""; return; }
+    listo.then(() => {
+      unsub = onSnapshot(query(collection(db, "deseos"), where("persona", "==", p.k)), snap => {
+        items = snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => millis(a) - millis(b));
+        pintar();
+      }, err => { console.error(err); $lista.innerHTML = `<p class="text-arandano">No se pudo cargar la lista. Revisa las reglas de Firestore.</p>`; });
+    });
+  }
+
+  /* ===================== ROUTER ===================== */
+  function ruta() {
+    if (unsub) { unsub(); unsub = null; }
+    const [, modo, k] = location.hash.split("/");
+    const p = PERSONAS.find(x => x.k === k);
+    window.scrollTo(0, 0);
+    if (modo === "ver" && p) vistaVer(p);
+    else if (modo === "editar" && p) vistaEditar(p);
+    else vistaInicio();
+  }
+  window.addEventListener("hashchange", ruta);
+  ruta();
+</script>
+</body>
+</html>
