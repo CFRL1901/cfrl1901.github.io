@@ -68,21 +68,24 @@
     <radialGradient id="gOro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#C79A2B"/></radialGradient>
     <radialGradient id="gRojo" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FF7A8F"/><stop offset="1" stop-color="#A31D36"/></radialGradient>
     <radialGradient id="gPlata" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9CA3AD"/></radialGradient>
-    <radialGradient id="gCara" cx="50%" cy="38%" r="68%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8E0"/></radialGradient>
-    <radialGradient id="gAntifaz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#666D75"/><stop offset=".6" stop-color="#8A9199" stop-opacity=".92"/><stop offset="1" stop-color="#A9AEB5" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gCabeza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F767E"/><stop offset=".34" stop-color="#8A9199"/><stop offset=".55" stop-color="#F2F2F0"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="gBorde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C636B"/><stop offset=".5" stop-color="#9AA1A8"/><stop offset=".65" stop-color="#E6E2D9"/><stop offset="1" stop-color="#E6E2D9"/></linearGradient>
+    <linearGradient id="gOreja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F767E"/><stop offset="1" stop-color="#8F969E"/></linearGradient>
+    <radialGradient id="gHocico" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gAntifaz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4C525A" stop-opacity=".85"/><stop offset=".6" stop-color="#5F666E" stop-opacity=".55"/><stop offset="1" stop-color="#6F767E" stop-opacity="0"/></radialGradient>
     <radialGradient id="gOjo" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#F4F7A0"/><stop offset="1" stop-color="#86BF55"/></radialGradient>
   </defs>
 
   <!-- MASCOTA: gata blanca con antifaz gris natural -->
   <symbol id="gato">
-    <path d="M48 114 L40 30 Q40 22 47 27 L106 70 Z" fill="url(#gCara)" stroke="#DAD5CA" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M48 114 L40 30 Q40 22 47 27 L106 70 Z" fill="url(#gOreja)" stroke="#5C636B" stroke-width="3" stroke-linejoin="round"/>
     <path d="M58 94 L54 50 L90 76 Z" fill="#F4B6C2"/>
-    <path d="M192 114 L200 30 Q200 22 193 27 L134 70 Z" fill="url(#gCara)" stroke="#DAD5CA" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M192 114 L200 30 Q200 22 193 27 L134 70 Z" fill="url(#gOreja)" stroke="#5C636B" stroke-width="3" stroke-linejoin="round"/>
     <path d="M182 94 L186 50 L150 76 Z" fill="#F4B6C2"/>
-    <ellipse cx="120" cy="138" rx="88" ry="78" fill="url(#gCara)" stroke="#DAD5CA" stroke-width="3"/>
-    <ellipse cx="82" cy="128" rx="36" ry="28" transform="rotate(-16 82 128)" fill="url(#gAntifaz)"/>
-    <ellipse cx="158" cy="128" rx="36" ry="28" transform="rotate(16 158 128)" fill="url(#gAntifaz)"/>
-    <ellipse cx="120" cy="118" rx="24" ry="9" fill="url(#gAntifaz)" opacity=".75"/>
+    <ellipse cx="120" cy="138" rx="88" ry="78" fill="url(#gCabeza)" stroke="url(#gBorde)" stroke-width="3"/>
+    <ellipse cx="120" cy="172" rx="52" ry="36" fill="url(#gHocico)"/>
+    <ellipse cx="82" cy="128" rx="34" ry="26" transform="rotate(-16 82 128)" fill="url(#gAntifaz)"/>
+    <ellipse cx="158" cy="128" rx="34" ry="26" transform="rotate(16 158 128)" fill="url(#gAntifaz)"/>
     <ellipse cx="86" cy="130" rx="15" ry="17" fill="url(#gOjo)" stroke="#2F3B2A" stroke-width="2"/>
     <ellipse cx="154" cy="130" rx="15" ry="17" fill="url(#gOjo)" stroke="#2F3B2A" stroke-width="2"/>
     <ellipse cx="86" cy="130" rx="5" ry="13" fill="#15181A"/>
