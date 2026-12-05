@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Lista de Navidad Familiar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,60 +14,127 @@
   tailwind.config = {
     theme: {
       extend: {
-        colors: {
-          pino: '#14342B',
-          pinoclaro: '#1F4D3E',
-          arandano: '#A4243B',
-          nieve: '#FBFAF7',
-          oro: '#C9A24B',
-          humo: '#E6E1D5',
-          tinta: '#1D2623'
-        },
-        fontFamily: {
-          display: ['Fraunces', 'Georgia', 'serif'],
-          sans: ['DM Sans', 'system-ui', 'sans-serif']
-        }
+        colors: { pino: '#0F3B2E', pinoclaro: '#1F5A44', arandano: '#B3243E', nieve: '#FFF9F0', oro: '#D4AF37', plata: '#C9CED6', tinta: '#1D2623' },
+        fontFamily: { display: ['Fraunces', 'Georgia', 'serif'], sans: ['DM Sans', 'system-ui', 'sans-serif'] }
       }
     }
   };
 </script>
 <style>
-  :root { --nieve: #FBFAF7; --humo: #E6E1D5; --oro: #C9A24B; }
-  body { background: var(--nieve); color: #1D2623; font-family: 'DM Sans', system-ui, sans-serif; }
-  .snow {
-    background-image:
-      radial-gradient(circle at 12% 20%, rgba(255,255,255,.55) 0 2px, transparent 3px),
-      radial-gradient(circle at 78% 35%, rgba(255,255,255,.4) 0 3px, transparent 4px),
-      radial-gradient(circle at 45% 80%, rgba(255,255,255,.45) 0 2px, transparent 3px),
-      radial-gradient(circle at 90% 85%, rgba(255,255,255,.35) 0 2px, transparent 3px),
-      radial-gradient(circle at 28% 62%, rgba(255,255,255,.3) 0 3px, transparent 4px);
+  body { background: #FFF9F0; color: #1D2623; font-family: 'DM Sans', system-ui, sans-serif; }
+  .hero {
+    background:
+      radial-gradient(circle at 15% 0%, rgba(212,175,55,.40), transparent 45%),
+      radial-gradient(circle at 88% 15%, rgba(214,48,78,.55), transparent 50%),
+      radial-gradient(circle at 50% 110%, rgba(201,206,214,.35), transparent 55%),
+      linear-gradient(135deg, #0F3B2E 0%, #17644A 42%, #7E1830 100%);
   }
+  .borde-nieve { height: 26px; margin-top: -1px; background: radial-gradient(circle at 14px 0, #FFF9F0 15px, transparent 16px) repeat-x; background-size: 36px 26px; }
+  .main-tinte { background: linear-gradient(180deg, #FFF9F0 0%, #FDEBEC 55%, #E8F3EA 100%); min-height: 60vh; }
+  .titulo-grad { background: linear-gradient(100deg, #FFF3B0 0%, #D4AF37 25%, #FFFFFF 50%, #C9CED6 70%, #F3DD8A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .65rem 1.4rem; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.18); transition: transform .15s, filter .15s; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn-rojo { background: linear-gradient(135deg, #E0425E, #8E1730); color: #fff; }
+  .btn-verde { background: linear-gradient(135deg, #2F9061, #0F4A35); color: #fff; }
+  .btn-oro { background: linear-gradient(135deg, #F7E7A0, #D4AF37 55%, #A9822A); color: #3b2a05; }
+  .btn-plata { background: linear-gradient(135deg, #FFFFFF, #C9CED6 60%, #9CA3AD); color: #1D2623; }
   .tag {
-    position: relative; background: #fff; border: 1px solid var(--humo);
-    border-radius: 6px 6px 22px 22px; padding-top: 3rem;
+    position: relative; border: 2px solid transparent; border-radius: 8px 8px 26px 26px; padding-top: 3rem;
+    background: linear-gradient(160deg, #fff, #FFF3EE) padding-box, linear-gradient(135deg, #D4AF37, #C9CED6 45%, #B3243E) border-box;
+    box-shadow: 0 10px 24px rgba(15,59,46,.15);
   }
-  .tag::before {
-    content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px;
-    border-radius: 50%; background: var(--nieve); border: 1px solid var(--humo);
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
-  }
-  .tag::after {
-    content: ""; position: absolute; top: -34px; left: 50%; width: 2px; height: 54px;
-    background: var(--oro); transform-origin: bottom center; transform: rotate(7deg);
-  }
+  .tag::before { content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #FFF9F0; box-shadow: inset 0 1px 3px rgba(0,0,0,.3); }
+  .tag::after { content: ""; position: absolute; top: -34px; left: 50%; width: 3px; height: 54px; background: linear-gradient(#F7E7A0, #D4AF37); transform-origin: bottom center; transform: rotate(7deg); }
   .tag:nth-child(even)::after { transform: rotate(-9deg); }
-  .btn { transition: background-color .15s, color .15s, border-color .15s; }
-  :focus-visible { outline: 3px solid #C9A24B; outline-offset: 2px; }
+  .deseo { background: linear-gradient(160deg, #fff 0%, #FFF4EE 100%); border: 1.5px solid #E7D49A; box-shadow: 0 6px 18px rgba(15,59,46,.10); }
   .dim img { filter: grayscale(.7); opacity: .6; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .nieve-cae { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .nieve-cae span { position: absolute; top: -8%; color: #fff; text-shadow: 0 0 5px rgba(255,255,255,.9); animation: caer linear infinite; }
+  @keyframes caer { from { top: -8%; transform: rotate(0deg); } to { top: 105%; transform: rotate(200deg); } }
+  .flota { animation: flota 4s ease-in-out infinite; }
+  @keyframes flota { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  input, textarea { background: #FFFDF8; }
+  :focus-visible { outline: 3px solid #D4AF37; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .nieve-cae span, .flota { animation: none !important; } .btn { transition: none; } }
 </style>
 </head>
 <body class="min-h-screen">
+
+<!-- ============ SPRITE DE ILUSTRACIONES ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gPino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37A06C"/><stop offset="1" stop-color="#0F4A35"/></linearGradient>
+    <radialGradient id="gOro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#C79A2B"/></radialGradient>
+    <radialGradient id="gRojo" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FF7A8F"/><stop offset="1" stop-color="#A31D36"/></radialGradient>
+    <radialGradient id="gPlata" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9CA3AD"/></radialGradient>
+    <radialGradient id="gCara" cx="50%" cy="38%" r="68%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8E0"/></radialGradient>
+    <radialGradient id="gAntifaz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#666D75"/><stop offset=".6" stop-color="#8A9199" stop-opacity=".92"/><stop offset="1" stop-color="#A9AEB5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gOjo" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#F4F7A0"/><stop offset="1" stop-color="#86BF55"/></radialGradient>
+  </defs>
+
+  <!-- MASCOTA: gata blanca con antifaz gris natural -->
+  <symbol id="gato">
+    <path d="M48 114 L40 30 Q40 22 47 27 L106 70 Z" fill="url(#gCara)" stroke="#DAD5CA" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 94 L54 50 L90 76 Z" fill="#F4B6C2"/>
+    <path d="M192 114 L200 30 Q200 22 193 27 L134 70 Z" fill="url(#gCara)" stroke="#DAD5CA" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M182 94 L186 50 L150 76 Z" fill="#F4B6C2"/>
+    <ellipse cx="120" cy="138" rx="88" ry="78" fill="url(#gCara)" stroke="#DAD5CA" stroke-width="3"/>
+    <ellipse cx="82" cy="128" rx="36" ry="28" transform="rotate(-16 82 128)" fill="url(#gAntifaz)"/>
+    <ellipse cx="158" cy="128" rx="36" ry="28" transform="rotate(16 158 128)" fill="url(#gAntifaz)"/>
+    <ellipse cx="120" cy="118" rx="24" ry="9" fill="url(#gAntifaz)" opacity=".75"/>
+    <ellipse cx="86" cy="130" rx="15" ry="17" fill="url(#gOjo)" stroke="#2F3B2A" stroke-width="2"/>
+    <ellipse cx="154" cy="130" rx="15" ry="17" fill="url(#gOjo)" stroke="#2F3B2A" stroke-width="2"/>
+    <ellipse cx="86" cy="130" rx="5" ry="13" fill="#15181A"/>
+    <ellipse cx="154" cy="130" rx="5" ry="13" fill="#15181A"/>
+    <circle cx="91" cy="123" r="3.4" fill="#fff"/><circle cx="159" cy="123" r="3.4" fill="#fff"/>
+    <ellipse cx="62" cy="168" rx="15" ry="9" fill="#F4A9B8" opacity=".4"/>
+    <ellipse cx="178" cy="168" rx="15" ry="9" fill="#F4A9B8" opacity=".4"/>
+    <path d="M109 154 Q120 148 131 154 Q126 165 120 168 Q114 165 109 154Z" fill="#F08FA3"/>
+    <path d="M120 168 L120 176 M120 176 Q110 186 99 178 M120 176 Q130 186 141 178" fill="none" stroke="#B98A8A" stroke-width="2.6" stroke-linecap="round"/>
+    <g stroke="#C4BFB4" stroke-width="2" stroke-linecap="round">
+      <path d="M66 164 L12 152"/><path d="M66 172 L10 178"/><path d="M68 180 L16 198"/>
+      <path d="M174 164 L228 152"/><path d="M174 172 L230 178"/><path d="M172 180 L224 198"/>
+    </g>
+    <ellipse cx="108" cy="64" rx="13" ry="6" transform="rotate(-25 108 64)" fill="#2F9061"/>
+    <ellipse cx="132" cy="64" rx="13" ry="6" transform="rotate(25 132 64)" fill="#1F7A4F"/>
+    <circle cx="120" cy="64" r="5" fill="url(#gRojo)"/><circle cx="114" cy="69" r="4.5" fill="url(#gRojo)"/><circle cx="126" cy="69" r="4.5" fill="url(#gRojo)"/>
+  </symbol>
+
+  <symbol id="arbol">
+    <rect x="42" y="108" width="16" height="20" rx="2" fill="#7A4A2A"/>
+    <g fill="url(#gPino)" stroke="url(#gPino)" stroke-width="6" stroke-linejoin="round">
+      <polygon points="50,24 24,60 76,60"/><polygon points="50,44 16,90 84,90"/><polygon points="50,68 10,114 90,114"/>
+    </g>
+    <path d="M32 56 Q50 66 68 56 M24 84 Q50 98 76 84 M18 108 Q50 124 82 108" fill="none" stroke="#F3DD8A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 5"/>
+    <circle cx="40" cy="74" r="4" fill="url(#gRojo)"/><circle cx="62" cy="84" r="4" fill="url(#gOro)"/><circle cx="34" cy="100" r="4.5" fill="url(#gPlata)"/>
+    <circle cx="58" cy="106" r="4.5" fill="url(#gRojo)"/><circle cx="72" cy="102" r="3.5" fill="url(#gOro)"/><circle cx="48" cy="50" r="3.5" fill="url(#gPlata)"/>
+    <polygon transform="translate(50 16) scale(1.35)" fill="url(#gOro)" points="0,-10 2.47,-3.4 9.51,-3.09 3.99,1.3 5.88,8.09 0,4.2 -5.88,8.09 -3.99,1.3 -9.51,-3.09 -2.47,-3.4"/>
+  </symbol>
+
+  <symbol id="santa">
+    <path d="M20 48 C18 16 46 2 68 10 C82 15 90 24 92 36 C80 26 66 28 80 48 Z" fill="url(#gRojo)"/>
+    <circle cx="90" cy="38" r="8" fill="#fff"/>
+    <circle cx="50" cy="70" r="23" fill="#F6D1B5"/>
+    <rect x="14" y="42" width="72" height="17" rx="8.5" fill="#fff" stroke="#E5E0D6"/>
+    <path d="M24 68 Q20 106 50 108 Q80 106 76 68 Q64 82 50 78 Q36 82 24 68Z" fill="#fff" stroke="#E5E0D6"/>
+    <ellipse cx="41" cy="76" rx="11" ry="6" fill="#fff"/><ellipse cx="59" cy="76" rx="11" ry="6" fill="#fff"/>
+    <circle cx="50" cy="70" r="5.5" fill="#E8908A"/>
+    <circle cx="41" cy="64" r="2.3" fill="#222"/><circle cx="59" cy="64" r="2.3" fill="#222"/>
+    <circle cx="33" cy="70" r="4" fill="#F4A9B8" opacity=".6"/><circle cx="67" cy="70" r="4" fill="#F4A9B8" opacity=".6"/>
+  </symbol>
+
+  <symbol id="bola"><rect x="11" y="2" width="8" height="7" rx="1.5" fill="url(#gOro)"/><circle cx="15" cy="25" r="13" fill="url(#gRojo)"/><ellipse cx="10.5" cy="19" rx="3.5" ry="5" fill="#fff" opacity=".45" transform="rotate(25 10.5 19)"/><path d="M4 27 Q15 33 26 27" stroke="#F3DD8A" stroke-width="2" fill="none"/></symbol>
+  <symbol id="bolaOro"><rect x="11" y="2" width="8" height="7" rx="1.5" fill="url(#gPlata)"/><circle cx="15" cy="25" r="13" fill="url(#gOro)"/><ellipse cx="10.5" cy="19" rx="3.5" ry="5" fill="#fff" opacity=".5" transform="rotate(25 10.5 19)"/><path d="M4 27 Q15 33 26 27" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></symbol>
+  <symbol id="bolaPlata"><rect x="11" y="2" width="8" height="7" rx="1.5" fill="url(#gOro)"/><circle cx="15" cy="25" r="13" fill="url(#gPlata)"/><ellipse cx="10.5" cy="19" rx="3.5" ry="5" fill="#fff" opacity=".7" transform="rotate(25 10.5 19)"/><path d="M4 27 Q15 33 26 27" stroke="#B3243E" stroke-width="2" fill="none"/></symbol>
+  <symbol id="estrella"><polygon fill="url(#gOro)" points="0,-10 2.47,-3.4 9.51,-3.09 3.99,1.3 5.88,8.09 0,4.2 -5.88,8.09 -3.99,1.3 -9.51,-3.09 -2.47,-3.4"/></symbol>
+</svg>
+
 <div id="app"></div>
 <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] rounded-full bg-tinta text-nieve px-5 py-3 text-sm shadow-lg" role="status"></div>
 
 <script type="module">
-  /* ===================== CONFIGURACIÓN DE FIREBASE (REEMPLAZAR) ===================== */
+  /* ===================== CONFIGURACIÓN DE FIREBASE ===================== */
   const firebaseConfig = {
     apiKey: "AIzaSyBT6fXVzpLt1ShQyi3vJdLkmbi0bWVdayQ",
     authDomain: "navidad-ronceros-loayza.firebaseapp.com",
@@ -76,239 +144,281 @@
     appId: "1:1023082325765:web:848da98962dc58dd05796c",
     measurementId: "G-HMW72KE13Q"
   };
-  /* ================================================================================== */
+  /* ====================================================================== */
 
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getFirestore, collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-  import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-  const configurado = !firebaseConfig.apiKey.startsWith("TU_");
-  let db, storage, listo = Promise.resolve();
-  if (configurado) {
-    const fb = initializeApp(firebaseConfig);
-    const auth = getAuth(fb);
-    db = getFirestore(fb);
-    storage = getStorage(fb);
-    listo = signInAnonymously(auth).catch(e => { console.error(e); aviso("No se pudo iniciar la sesión anónima. Revisa la configuración de Firebase."); });
-  }
+  const fbApp = initializeApp(firebaseConfig);
+  const auth = getAuth(fbApp);
+  const db = getFirestore(fbApp);
 
-  const PERSONAS = [
-    { k: "mama", n: "Mamá" },
-    { k: "papa", n: "Papá" },
-    { k: "hermana", n: "Hermana" },
-    { k: "yo", n: "Yo" }
+  /* ===================== MIEMBROS (correo de Google ↔ persona) ===================== */
+  const MIEMBROS = [
+    { k: "veronica", n: "Verónica", email: "veronlohu@gmail.com",         g: "linear-gradient(135deg,#E0425E,#8E1730)", t: "#fff" },
+    { k: "carlos",   n: "Carlos",   email: "carlosroncerosm@gmail.com",   g: "linear-gradient(135deg,#37A06C,#0F4A35)", t: "#fff" },
+    { k: "daleska",  n: "Daleska",  email: "daleskaronceros8@gmail.com",  g: "linear-gradient(135deg,#F7E7A0,#D4AF37 60%,#A9822A)", t: "#3b2a05" },
+    { k: "fabian",   n: "Fabián",   email: "carlosfabian1901@gmail.com",  g: "linear-gradient(135deg,#FFFFFF,#C9CED6 60%,#8D95A0)", t: "#0F3B2E" }
   ];
+
   const $app = document.getElementById("app");
   const $toast = document.getElementById("toast");
-  let unsub = null, toastT = null;
+  let unsub = null, toastT = null, yo = null, authListo = false, msgLogin = "";
 
-  function aviso(msg) {
-    $toast.textContent = msg;
-    $toast.classList.remove("hidden");
-    clearTimeout(toastT);
-    toastT = setTimeout(() => $toast.classList.add("hidden"), 3800);
-  }
+  const VB = { gato: "0 0 240 240", arbol: "0 0 100 130", santa: "0 0 100 112", bola: "0 0 30 40", bolaOro: "0 0 30 40", bolaPlata: "0 0 30 40", estrella: "-10 -10 20 20" };
+  const ico = (id, cls) => `<svg viewBox="${VB[id]}" class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="text-arandano underline break-all">${u}</a>`);
-  const tituloLista = p => p.k === "yo" ? "Mi lista" : `Lista de ${p.n}`;
+  const urlOk = u => /^https?:\/\//i.test(u || "");
+  const tituloLista = (p, esYo) => esYo ? "Mi lista" : `Lista de ${p.n}`;
   const millis = d => d.creado?.toMillis?.() ?? Date.now();
 
-  function avisoConfig() {
-    return configurado ? "" : `<div class="bg-arandano text-white text-sm px-4 py-3 text-center">Falta configurar <code>firebaseConfig</code> al inicio del script de index.html.</div>`;
+  function aviso(msg) {
+    $toast.textContent = msg; $toast.classList.remove("hidden");
+    clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.add("hidden"), 3800);
   }
+  function pintarVista(html) {
+    $app.innerHTML = html;
+    document.querySelectorAll(".nieve-cae").forEach(c => {
+      c.innerHTML = Array.from({ length: 26 }, () =>
+        `<span style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${(6 + Math.random() * 12).toFixed(0)}px;animation-duration:${(6 + Math.random() * 8).toFixed(1)}s;animation-delay:-${(Math.random() * 10).toFixed(1)}s;opacity:${(0.5 + Math.random() * 0.5).toFixed(2)}">❄</span>`).join("");
+    });
+  }
+  const adorno = `<div class="flex items-end justify-center gap-3 sm:gap-6 mt-16" aria-hidden="true">
+    ${ico("arbol", "w-12 sm:w-20")}${ico("bola", "w-6 sm:w-8")}${ico("santa", "w-20 sm:w-28")}${ico("bolaPlata", "w-6 sm:w-8")}${ico("arbol", "w-16 sm:w-24")}${ico("bolaOro", "w-6 sm:w-8")}${ico("arbol", "w-12 sm:w-20")}
+  </div>`;
+
+  /* ===================== AUTENTICACIÓN ===================== */
+  onAuthStateChanged(auth, async u => {
+    yo = null;
+    if (u) {
+      const m = MIEMBROS.find(x => x.email === (u.email || "").toLowerCase());
+      if (m && u.emailVerified) { yo = m; msgLogin = ""; }
+      else { msgLogin = `El correo ${u.email} no está autorizado en esta lista familiar.`; await signOut(auth); return; }
+    }
+    authListo = true; ruta();
+  });
+
+  async function entrar() {
+    msgLogin = "";
+    try {
+      const prov = new GoogleAuthProvider();
+      prov.setCustomParameters({ prompt: "select_account" });
+      await signInWithPopup(auth, prov);
+    } catch (e) {
+      console.error(e);
+      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+      msgLogin = e.code === "auth/popup-blocked" ? "El navegador bloqueó la ventana de Google. Permite las ventanas emergentes e inténtalo otra vez."
+        : e.code === "auth/unauthorized-domain" ? "Este dominio no está autorizado en Firebase (Authentication → Settings → Authorized domains)."
+        : e.code === "auth/operation-not-allowed" ? "Falta activar el proveedor Google en Firebase (Authentication → Sign-in method)."
+        : "No se pudo iniciar sesión. Inténtalo de nuevo.";
+      ruta();
+    }
+  }
+
+  /* ===================== VISTA: LOGIN ===================== */
+  function vistaLogin() {
+    pintarVista(`
+      <header class="hero relative overflow-hidden text-nieve">
+        <div class="nieve-cae"></div>
+        ${ico("arbol", "absolute left-2 bottom-2 w-20 sm:w-36 hidden sm:block")}
+        ${ico("arbol", "absolute right-2 bottom-2 w-20 sm:w-36 hidden sm:block")}
+        ${ico("estrella", "absolute left-[12%] top-8 w-6 hidden sm:block")}${ico("estrella", "absolute right-[14%] top-14 w-8 hidden sm:block")}
+        <div class="relative max-w-3xl mx-auto px-6 pt-10 pb-16 text-center flex flex-col items-center">
+          ${ico("gato", "flota w-64 h-64 sm:w-80 sm:h-80 drop-shadow-2xl")}
+          <h1 class="titulo-grad font-display font-extrabold text-5xl sm:text-7xl leading-[1.05] mt-2">Lista de Navidad Familiar</h1>
+          <p class="mt-5 max-w-xl text-lg text-nieve/85 leading-relaxed">Este es el espacio privado de la familia para compartir y consultar sus listas de deseos cada Navidad.</p>
+          <button id="entrar" class="btn btn-oro mt-8 text-lg">
+            <svg viewBox="0 0 48 48" class="w-6 h-6" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Entrar con Google
+          </button>
+          ${msgLogin ? `<p class="mt-5 rounded-xl bg-white/95 text-arandano px-4 py-3 text-sm max-w-md" role="alert">${esc(msgLogin)}</p>` : ""}
+          <p class="mt-4 text-xs text-nieve/60">Solo pueden entrar los correos de la familia.</p>
+        </div>
+      </header>
+      <div class="borde-nieve"></div>
+      <main class="main-tinte px-6 pb-16"><div class="max-w-5xl mx-auto pt-4">${adorno}</div></main>`);
+    document.getElementById("entrar").onclick = entrar;
+  }
+
+  /* ===================== CABECERA COMPARTIDA ===================== */
+  const cabecera = (titulo) => `
+    <header class="hero relative overflow-hidden text-nieve">
+      <div class="nieve-cae"></div>
+      <div class="relative max-w-5xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <a href="#/" aria-label="Volver al inicio">${ico("gato", "w-20 h-20 sm:w-24 sm:h-24 drop-shadow-xl")}</a>
+          <h1 class="titulo-grad font-display font-extrabold text-3xl sm:text-5xl">${esc(titulo)}</h1>
+        </div>
+        <a href="#/" class="btn btn-plata text-sm">Volver al inicio</a>
+      </div>
+    </header>
+    <div class="borde-nieve"></div>`;
 
   /* ===================== VISTA: INICIO ===================== */
   function vistaInicio() {
-    $app.innerHTML = `
-      ${avisoConfig()}
-      <header class="snow bg-pino text-nieve">
-        <div class="max-w-5xl mx-auto px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
-          <h1 class="font-display font-extrabold text-5xl sm:text-7xl leading-[1.02] max-w-3xl">Lista de Navidad Familiar</h1>
-          <p class="mt-6 max-w-xl text-lg text-nieve/80 leading-relaxed">Este es el espacio privado de la familia para compartir y consultar los deseos de cada Navidad. Cada quien escribe su lista; los demás la miran y reservan el regalo para no repetirlo.</p>
+    pintarVista(`
+      <header class="hero relative overflow-hidden text-nieve">
+        <div class="nieve-cae"></div>
+        ${ico("arbol", "absolute left-2 bottom-2 w-20 sm:w-36 hidden sm:block")}
+        ${ico("arbol", "absolute right-2 bottom-2 w-20 sm:w-36 hidden sm:block")}
+        <div class="relative max-w-3xl mx-auto px-6 pt-6 pb-16 text-center flex flex-col items-center">
+          <div class="self-end flex items-center gap-3 text-sm mb-2">
+            <span class="text-nieve/80">Hola, <b>${esc(yo.n)}</b></span>
+            <button id="salir" class="btn btn-plata !py-1.5 !px-4 text-xs">Cerrar sesión</button>
+          </div>
+          ${ico("gato", "flota w-56 h-56 sm:w-72 sm:h-72 drop-shadow-2xl")}
+          <h1 class="titulo-grad font-display font-extrabold text-5xl sm:text-7xl leading-[1.05] mt-2">Lista de Navidad Familiar</h1>
+          <p class="mt-5 max-w-xl text-lg text-nieve/85 leading-relaxed">Este es el espacio privado de la familia para compartir y consultar sus listas de deseos cada Navidad. Mira lo que quiere cada quien y reserva el regalo para no repetirlo.</p>
         </div>
       </header>
-      <main class="max-w-5xl mx-auto px-6 py-16 sm:py-20">
-        <ul class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 pt-8">
-          ${PERSONAS.map(p => `
-            <li class="tag px-5 pb-6 text-center list-none">
-              <div class="mx-auto w-16 h-16 rounded-full bg-pino text-oro font-display font-extrabold text-3xl flex items-center justify-center" aria-hidden="true">${esc(p.n[0])}</div>
-              <h2 class="mt-4 font-display font-extrabold text-2xl">${esc(p.n)}</h2>
-              <div class="mt-5 grid gap-2">
-                <a href="#/ver/${p.k}" class="btn rounded-full bg-pino text-nieve py-2.5 font-medium hover:bg-pinoclaro">Ver lista</a>
-                <a href="#/editar/${p.k}" class="btn rounded-full border border-pino text-pino py-2.5 font-medium hover:bg-pino hover:text-nieve">Editar mi lista</a>
-              </div>
-            </li>`).join("")}
-        </ul>
-      </main>`;
+      <div class="borde-nieve"></div>
+      <main class="main-tinte px-6 pb-16">
+        <div class="max-w-5xl mx-auto pt-10">
+          <ul class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            ${MIEMBROS.map(m => {
+              const mio = m.k === yo.k;
+              return `<li class="tag px-5 pb-6 text-center list-none">
+                ${mio ? `<span class="absolute -top-3 right-3 rounded-full btn-oro text-[11px] font-bold px-3 py-1 shadow">Tu tarjeta</span>` : ""}
+                <div class="mx-auto w-16 h-16 rounded-full font-display font-extrabold text-3xl flex items-center justify-center shadow-md" style="background:${m.g};color:${m.t}" aria-hidden="true">${esc(m.n[0])}</div>
+                <h2 class="mt-4 font-display font-extrabold text-2xl">${esc(m.n)}</h2>
+                <div class="mt-5 grid gap-2">
+                  <a href="#/ver/${m.k}" class="btn btn-verde">Ver lista</a>
+                  ${mio ? `<a href="#/editar/${m.k}" class="btn btn-rojo">Editar mi lista</a>`
+                        : `<p class="text-xs text-tinta/55 leading-snug pt-1">Solo ${esc(m.n)} puede editar esta lista</p>`}
+                </div>
+              </li>`;
+            }).join("")}
+          </ul>
+          ${adorno}
+        </div>
+      </main>`);
+    document.getElementById("salir").onclick = () => signOut(auth);
   }
 
   /* ===================== VISTA: VER LISTA ===================== */
   function vistaVer(p) {
-    $app.innerHTML = `
-      ${avisoConfig()}
-      <header class="bg-pino text-nieve">
-        <div class="max-w-5xl mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4">
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl">${esc(tituloLista(p))}</h1>
-          <a href="#/" class="btn rounded-full border border-nieve/50 px-5 py-2 text-sm hover:bg-nieve hover:text-pino">Volver al inicio</a>
-        </div>
-      </header>
-      <main class="max-w-5xl mx-auto px-6 py-10">
+    const propia = p.k === yo.k;
+    pintarVista(`${cabecera(tituloLista(p, propia))}
+      <main class="main-tinte px-6 pb-16"><div class="max-w-5xl mx-auto pt-8">
+        ${propia ? `<p class="mb-6 text-sm text-tinta/70">Esta es tu lista tal como la ve la familia. Para no arruinar la sorpresa, no verás qué regalos están reservados.</p>` : ""}
         <div id="lista" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><p class="text-tinta/60">Cargando…</p></div>
-      </main>`;
+        ${adorno}
+      </div></main>`);
     const $l = document.getElementById("lista");
     let items = [];
     const pintar = () => {
-      if (!items.length) { $l.innerHTML = `<p class="text-tinta/70 sm:col-span-2 lg:col-span-3">${p.k === "yo" ? "Todavía no has agregado regalos." : `${esc(p.n)} todavía no ha agregado regalos.`}</p>`; return; }
-      $l.innerHTML = items.map(d => `
-        <article class="bg-white border border-humo rounded-2xl overflow-hidden flex flex-col ${d.reservado ? "dim" : ""}">
-          ${d.imagenUrl ? `<img src="${esc(d.imagenUrl)}" alt="${esc(d.titulo)}" loading="lazy" class="w-full h-52 object-cover bg-humo">` : ""}
+      if (!items.length) { $l.innerHTML = `<p class="text-tinta/70 sm:col-span-2 lg:col-span-3">${propia ? "Todavía no has agregado regalos." : `${esc(p.n)} todavía no ha agregado regalos.`}</p>`; return; }
+      $l.innerHTML = items.map(d => {
+        const res = !propia && d.reservado;
+        return `<article class="deseo rounded-2xl overflow-hidden flex flex-col ${res ? "dim" : ""}">
+          ${urlOk(d.imagenUrl) ? `<img src="${esc(d.imagenUrl)}" alt="${esc(d.titulo)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-full h-52 object-cover bg-[#F1E8D8]">` : ""}
           <div class="p-5 flex-1 flex flex-col">
             <div class="flex items-start justify-between gap-3">
               <h2 class="font-display font-extrabold text-xl leading-snug break-words">${esc(d.titulo)}</h2>
-              ${d.reservado ? `<span class="shrink-0 rounded-full bg-oro/25 text-tinta text-xs font-bold px-3 py-1">Reservado</span>` : ""}
+              ${res ? `<span class="shrink-0 rounded-full btn-oro text-xs font-bold px-3 py-1">Reservado</span>` : ""}
             </div>
             <p class="mt-2 text-tinta/80 whitespace-pre-line break-words leading-relaxed">${linkify(d.descripcion)}</p>
-            <button data-id="${d.id}" class="btn reservar mt-5 self-start text-sm text-tinta/60 underline underline-offset-4 hover:text-arandano">${d.reservado ? "Quitar reserva" : "Marcar como reservado/comprado"}</button>
+            ${propia ? "" : `<button data-id="${d.id}" class="reservar mt-5 self-start text-sm text-tinta/60 underline underline-offset-4 hover:text-arandano">${d.reservado ? "Quitar reserva" : "Marcar como reservado/comprado"}</button>`}
           </div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     };
     $l.onclick = async e => {
       const b = e.target.closest(".reservar"); if (!b) return;
       const d = items.find(x => x.id === b.dataset.id); if (!d) return;
-      const msg = d.reservado
-        ? `¿Quitar la reserva de "${d.titulo}"?`
-        : `¿Marcar "${d.titulo}" como reservado/comprado? Así nadie más de la familia lo regalará.`;
+      const msg = d.reservado ? `¿Quitar la reserva de "${d.titulo}"?` : `¿Marcar "${d.titulo}" como reservado/comprado? Así nadie más de la familia lo regalará.`;
       if (!confirm(msg)) return;
       try { await updateDoc(doc(db, "deseos", d.id), { reservado: !d.reservado }); aviso(d.reservado ? "Reserva quitada" : "Regalo reservado"); }
       catch (err) { console.error(err); aviso("No se pudo actualizar. Inténtalo de nuevo."); }
     };
-    if (!configurado) { $l.innerHTML = ""; return; }
-    listo.then(() => {
-      unsub = onSnapshot(query(collection(db, "deseos"), where("persona", "==", p.k)), snap => {
-        items = snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => millis(a) - millis(b));
-        pintar();
-      }, err => { console.error(err); $l.innerHTML = `<p class="text-arandano">No se pudo cargar la lista. Revisa las reglas de Firestore.</p>`; });
-    });
+    unsub = onSnapshot(query(collection(db, "deseos"), where("persona", "==", p.k)), snap => {
+      items = snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => millis(a) - millis(b));
+      pintar();
+    }, err => { console.error(err); $l.innerHTML = `<p class="text-arandano">No se pudo cargar la lista. Revisa las reglas de Firestore.</p>`; });
   }
 
-  /* ===================== VISTA: EDITAR LISTA ===================== */
+  /* ===================== VISTA: EDITAR MI LISTA ===================== */
   function vistaEditar(p) {
-    $app.innerHTML = `
-      ${avisoConfig()}
-      <header class="bg-pino text-nieve">
-        <div class="max-w-5xl mx-auto px-6 py-10 flex flex-wrap items-center justify-between gap-4">
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl">Editar ${p.k === "yo" ? "mi lista" : "la lista de " + esc(p.n)}</h1>
-          <a href="#/" class="btn rounded-full border border-nieve/50 px-5 py-2 text-sm hover:bg-nieve hover:text-pino">Volver al inicio</a>
-        </div>
-      </header>
-      <main class="max-w-5xl mx-auto px-6 py-10 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] items-start">
-        <section class="bg-white border border-humo rounded-2xl p-6">
+    pintarVista(`${cabecera("Editar mi lista")}
+      <main class="main-tinte px-6 pb-16"><div class="max-w-5xl mx-auto pt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] items-start">
+        <section class="deseo rounded-2xl p-6">
           <h2 id="formTit" class="font-display font-extrabold text-2xl">Agregar un regalo</h2>
           <form id="form" class="mt-5 grid gap-4">
             <div>
               <label for="titulo" class="block text-sm font-medium mb-1">Título del regalo</label>
-              <input id="titulo" required maxlength="120" class="w-full rounded-lg border border-humo bg-nieve px-3 py-2.5" placeholder="Ej.: Zapatillas de running">
+              <input id="titulo" required maxlength="120" class="w-full rounded-lg border border-[#E7D49A] px-3 py-2.5" placeholder="Ej.: Zapatillas de running">
             </div>
             <div>
               <label for="desc" class="block text-sm font-medium mb-1">Descripción / Detalles</label>
-              <textarea id="desc" required maxlength="1500" rows="4" class="w-full rounded-lg border border-humo bg-nieve px-3 py-2.5" placeholder="Talla, color, tienda o enlace"></textarea>
+              <textarea id="desc" required maxlength="1500" rows="4" class="w-full rounded-lg border border-[#E7D49A] px-3 py-2.5" placeholder="Talla, color, tienda o enlace"></textarea>
             </div>
             <div>
-              <span class="block text-sm font-medium mb-1">Imagen de referencia (opcional)</span>
-              <input id="img" type="file" accept="image/*" class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-pino file:text-nieve file:px-4 file:py-2 file:cursor-pointer">
-              <div id="prev" class="mt-3 hidden">
-                <img id="prevImg" alt="Vista previa de la imagen" class="w-full max-h-56 object-cover rounded-lg border border-humo">
-                <button type="button" id="quitarImg" class="btn mt-2 text-sm text-arandano underline underline-offset-4">Quitar imagen</button>
-              </div>
+              <label for="img" class="block text-sm font-medium mb-1">Enlace de la imagen (opcional)</label>
+              <input id="img" type="url" maxlength="2000" class="w-full rounded-lg border border-[#E7D49A] px-3 py-2.5" placeholder="https://…/foto.jpg">
+              <p class="mt-1 text-xs text-tinta/60">Clic derecho sobre la foto en la tienda → "Copiar dirección de imagen" y pégala aquí.</p>
+              <img id="prevImg" alt="Vista previa" referrerpolicy="no-referrer" class="hidden mt-3 w-full max-h-56 object-cover rounded-lg border border-[#E7D49A]">
             </div>
             <div class="flex flex-wrap gap-3 pt-1">
-              <button id="guardar" type="submit" class="btn rounded-full bg-arandano text-white px-6 py-2.5 font-medium hover:bg-[#8a1d31] disabled:opacity-50">Guardar regalo</button>
-              <button id="cancelar" type="button" class="btn hidden rounded-full border border-pino text-pino px-6 py-2.5 font-medium hover:bg-pino hover:text-nieve">Cancelar edición</button>
+              <button id="guardar" type="submit" class="btn btn-rojo">Guardar regalo</button>
+              <button id="cancelar" type="button" class="btn btn-plata hidden">Cancelar edición</button>
             </div>
           </form>
         </section>
         <section>
-          <h2 class="font-display font-extrabold text-2xl mb-4">Regalos guardados</h2>
+          <h2 class="font-display font-extrabold text-2xl mb-4">Mis regalos guardados</h2>
           <div id="lista" class="grid gap-4"><p class="text-tinta/60">Cargando…</p></div>
         </section>
-      </main>`;
+      </div></main>`);
 
     const $ = id => document.getElementById(id);
-    const $form = $("form"), $titulo = $("titulo"), $desc = $("desc"), $img = $("img"),
-          $prev = $("prev"), $prevImg = $("prevImg"), $guardar = $("guardar"), $cancelar = $("cancelar"), $lista = $("lista");
-    let items = [], editando = null, nuevoBlob = null, quitarImagen = false, urlPrev = null;
+    const $form = $("form"), $titulo = $("titulo"), $desc = $("desc"), $img = $("img"), $prev = $("prevImg"),
+          $guardar = $("guardar"), $cancelar = $("cancelar"), $lista = $("lista");
+    let items = [], editando = null;
 
-    const mostrarPrev = src => { if (src) { $prevImg.src = src; $prev.classList.remove("hidden"); } else { $prev.classList.add("hidden"); $prevImg.removeAttribute("src"); } };
-    const limpiarBlobUrl = () => { if (urlPrev) { URL.revokeObjectURL(urlPrev); urlPrev = null; } };
+    const actualizarPrev = () => {
+      const u = $img.value.trim();
+      if (urlOk(u)) { $prev.src = u; $prev.classList.remove("hidden"); } else { $prev.classList.add("hidden"); $prev.removeAttribute("src"); }
+    };
+    $prev.onerror = () => $prev.classList.add("hidden");
+    $img.oninput = actualizarPrev;
     const reset = () => {
-      editando = null; nuevoBlob = null; quitarImagen = false; limpiarBlobUrl();
-      $form.reset(); mostrarPrev(null);
+      editando = null; $form.reset(); actualizarPrev();
       $("formTit").textContent = "Agregar un regalo"; $guardar.textContent = "Guardar regalo"; $cancelar.classList.add("hidden");
     };
-
-    async function comprimir(file) {
-      const bmp = await createImageBitmap(file);
-      const s = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-      return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("blob")), "image/jpeg", 0.82));
-    }
-
-    $img.onchange = async () => {
-      const f = $img.files[0]; if (!f) return;
-      try {
-        nuevoBlob = await comprimir(f); quitarImagen = false;
-        limpiarBlobUrl(); urlPrev = URL.createObjectURL(nuevoBlob); mostrarPrev(urlPrev);
-      } catch (e) { console.error(e); nuevoBlob = null; $img.value = ""; aviso("No se pudo leer esa imagen. Prueba con otra (JPG o PNG)."); }
-    };
-    $("quitarImg").onclick = () => { nuevoBlob = null; quitarImagen = true; limpiarBlobUrl(); $img.value = ""; mostrarPrev(null); };
     $cancelar.onclick = reset;
 
     $form.onsubmit = async e => {
       e.preventDefault();
-      const titulo = $titulo.value.trim(), descripcion = $desc.value.trim();
+      const titulo = $titulo.value.trim(), descripcion = $desc.value.trim(), imagenUrl = $img.value.trim();
       if (!titulo || !descripcion) { aviso("El título y la descripción son obligatorios."); return; }
-      if (!configurado) { aviso("Configura primero firebaseConfig."); return; }
+      if (imagenUrl && !urlOk(imagenUrl)) { aviso("El enlace de la imagen debe empezar con http:// o https://"); return; }
       $guardar.disabled = true; $guardar.textContent = "Guardando…";
+      const eraEdicion = !!editando;
       try {
-        await listo;
-        let imagenUrl = editando?.imagenUrl || "", imagenPath = editando?.imagenPath || "";
-        const anterior = editando?.imagenPath || "";
-        if (nuevoBlob) {
-          const path = `regalos/${p.k}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
-          const r = ref(storage, path);
-          await uploadBytes(r, nuevoBlob, { contentType: "image/jpeg" });
-          imagenUrl = await getDownloadURL(r); imagenPath = path;
-        } else if (quitarImagen) { imagenUrl = ""; imagenPath = ""; }
-        if (editando) {
-          await updateDoc(doc(db, "deseos", editando.id), { titulo, descripcion, imagenUrl, imagenPath });
-        } else {
-          await addDoc(collection(db, "deseos"), { persona: p.k, titulo, descripcion, imagenUrl, imagenPath, reservado: false, creado: serverTimestamp() });
-        }
-        if (anterior && anterior !== imagenPath) { try { await deleteObject(ref(storage, anterior)); } catch (_) {} }
-        aviso(editando ? "Cambios guardados" : "Regalo agregado");
+        if (editando) await updateDoc(doc(db, "deseos", editando.id), { titulo, descripcion, imagenUrl });
+        else await addDoc(collection(db, "deseos"), { persona: p.k, titulo, descripcion, imagenUrl, reservado: false, creado: serverTimestamp() });
+        aviso(eraEdicion ? "Cambios guardados" : "Regalo agregado");
         reset();
       } catch (err) {
-        console.error(err); aviso("No se pudo guardar. Revisa tu conexión y las reglas de Firebase.");
-        $guardar.textContent = editando ? "Guardar cambios" : "Guardar regalo";
+        console.error(err); aviso("No se pudo guardar. Revisa tu conexión y las reglas de Firestore.");
+        $guardar.textContent = eraEdicion ? "Guardar cambios" : "Guardar regalo";
       } finally { $guardar.disabled = false; }
     };
 
     const pintar = () => {
       if (!items.length) { $lista.innerHTML = `<p class="text-tinta/70">Aún no hay regalos. Agrega el primero con el formulario.</p>`; return; }
       $lista.innerHTML = items.map(d => `
-        <article class="bg-white border border-humo rounded-2xl p-4 flex gap-4">
-          ${d.imagenUrl ? `<img src="${esc(d.imagenUrl)}" alt="" loading="lazy" class="w-24 h-24 rounded-lg object-cover bg-humo shrink-0">` : ""}
+        <article class="deseo rounded-2xl p-4 flex gap-4">
+          ${urlOk(d.imagenUrl) ? `<img src="${esc(d.imagenUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-24 h-24 rounded-lg object-cover bg-[#F1E8D8] shrink-0">` : ""}
           <div class="min-w-0 flex-1">
-            <h3 class="font-display font-extrabold text-lg break-words">${esc(d.titulo)} ${d.reservado ? `<span class="ml-1 align-middle rounded-full bg-oro/25 text-xs font-bold px-2 py-0.5 font-sans">Reservado</span>` : ""}</h3>
-            <p class="mt-1 text-sm text-tinta/75 whitespace-pre-line break-words line-clamp-3">${linkify(d.descripcion)}</p>
+            <h3 class="font-display font-extrabold text-lg break-words">${esc(d.titulo)}</h3>
+            <p class="mt-1 text-sm text-tinta/75 whitespace-pre-line break-words">${linkify(d.descripcion)}</p>
             <div class="mt-3 flex gap-4 text-sm">
-              <button data-a="edit" data-id="${d.id}" class="btn text-pino underline underline-offset-4 hover:text-arandano">Editar</button>
-              <button data-a="del" data-id="${d.id}" class="btn text-arandano underline underline-offset-4">Eliminar</button>
+              <button data-a="edit" data-id="${d.id}" class="text-pino underline underline-offset-4 hover:text-arandano">Editar</button>
+              <button data-a="del" data-id="${d.id}" class="text-arandano underline underline-offset-4">Eliminar</button>
             </div>
           </div>
         </article>`).join("");
@@ -319,38 +429,33 @@
       const d = items.find(x => x.id === b.dataset.id); if (!d) return;
       if (b.dataset.a === "edit") {
         reset(); editando = d;
-        $titulo.value = d.titulo; $desc.value = d.descripcion; mostrarPrev(d.imagenUrl || null);
+        $titulo.value = d.titulo; $desc.value = d.descripcion; $img.value = d.imagenUrl || ""; actualizarPrev();
         $("formTit").textContent = "Editar regalo"; $guardar.textContent = "Guardar cambios"; $cancelar.classList.remove("hidden");
         $form.scrollIntoView({ behavior: "smooth", block: "start" }); $titulo.focus();
       } else {
-        if (!confirm(`¿Eliminar "${d.titulo}" de la lista?`)) return;
-        try {
-          await deleteDoc(doc(db, "deseos", d.id));
-          if (d.imagenPath) { try { await deleteObject(ref(storage, d.imagenPath)); } catch (_) {} }
-          if (editando?.id === d.id) reset();
-          aviso("Regalo eliminado");
-        } catch (err) { console.error(err); aviso("No se pudo eliminar. Inténtalo de nuevo."); }
+        if (!confirm(`¿Eliminar "${d.titulo}" de tu lista?`)) return;
+        try { await deleteDoc(doc(db, "deseos", d.id)); if (editando?.id === d.id) reset(); aviso("Regalo eliminado"); }
+        catch (err) { console.error(err); aviso("No se pudo eliminar. Inténtalo de nuevo."); }
       }
     };
 
-    if (!configurado) { $lista.innerHTML = ""; return; }
-    listo.then(() => {
-      unsub = onSnapshot(query(collection(db, "deseos"), where("persona", "==", p.k)), snap => {
-        items = snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => millis(a) - millis(b));
-        pintar();
-      }, err => { console.error(err); $lista.innerHTML = `<p class="text-arandano">No se pudo cargar la lista. Revisa las reglas de Firestore.</p>`; });
-    });
+    unsub = onSnapshot(query(collection(db, "deseos"), where("persona", "==", p.k)), snap => {
+      items = snap.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => millis(a) - millis(b));
+      pintar();
+    }, err => { console.error(err); $lista.innerHTML = `<p class="text-arandano">No se pudo cargar la lista. Revisa las reglas de Firestore.</p>`; });
   }
 
   /* ===================== ROUTER ===================== */
   function ruta() {
     if (unsub) { unsub(); unsub = null; }
+    if (!authListo) { $app.innerHTML = `<p class="p-10 text-center text-tinta/60">Cargando…</p>`; return; }
+    if (!yo) { vistaLogin(); return; }
     const [, modo, k] = location.hash.split("/");
-    const p = PERSONAS.find(x => x.k === k);
+    const p = MIEMBROS.find(x => x.k === k);
     window.scrollTo(0, 0);
     if (modo === "ver" && p) vistaVer(p);
-    else if (modo === "editar" && p) vistaEditar(p);
-    else vistaInicio();
+    else if (modo === "editar" && p && p.k === yo.k) vistaEditar(p);
+    else { if (modo === "editar") location.hash = "#/"; vistaInicio(); }
   }
   window.addEventListener("hashchange", ruta);
   ruta();
